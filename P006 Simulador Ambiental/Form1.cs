@@ -15,6 +15,8 @@ namespace P006_Simulador_Ambiental
         public Form1()
         {
             InitializeComponent();
+            picImagenOk.Visible = false;
+            picImagePeligro.Visible = false;
         }
 
         private void btnVerificar_Click(object sender, EventArgs e)
@@ -36,22 +38,28 @@ namespace P006_Simulador_Ambiental
             bool voltOk = voltaje >= 110 && voltaje <= 127;
             bool humOk = humedad >= 40 && humedad <= 60;
 
+
             // Mostrar estados individuales
-            lblTempEstado.Text = tempOk ? "✅ Seguro" : "🚨 Fuera de rango";
-            lblVoltEstado.Text = voltOk ? "✅ Seguro" : "🚨 Fuera de rango";
-            lblHumedadEstado.Text = humOk ? "✅ Seguro" : "🚨 Fuera de rango";
+            lblTempEstado.Text = tempOk ? " Seguro" : " Fuera de rango";
+            lblVoltEstado.Text = voltOk ? " Seguro" : " Fuera de rango";
+            lblHumedadEstado.Text = humOk ? " Seguro" : " Fuera de rango";
 
             // Estado general
             if (tempOk && voltOk && humOk)
             {
-                txtEstadoGeneral.Text = "✅ Todo correcto";
-                
+                txtEstadoGeneral.Text = " Todo correcto"; 
+                picImagenOk.Visible = true;
             }
             else
             {
-                txtEstadoGeneral.Text = "🚨 Riesgo detectado";
-               
+                txtEstadoGeneral.Text = " Riesgo detectado";
+                picImagePeligro.Visible = true;
             }
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

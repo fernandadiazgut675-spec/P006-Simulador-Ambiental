@@ -28,16 +28,19 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             this.txtTemperatura = new System.Windows.Forms.TextBox();
             this.txtVoltaje = new System.Windows.Forms.TextBox();
             this.txtHumedad = new System.Windows.Forms.TextBox();
             this.lblTempEstado = new System.Windows.Forms.Label();
             this.lblVoltEstado = new System.Windows.Forms.Label();
             this.lblHumedadEstado = new System.Windows.Forms.Label();
-            this.picEstado = new System.Windows.Forms.PictureBox();
+            this.picImagenOk = new System.Windows.Forms.PictureBox();
             this.btnVerificar = new System.Windows.Forms.Button();
             this.txtEstadoGeneral = new System.Windows.Forms.TextBox();
-            ((System.ComponentModel.ISupportInitialize)(this.picEstado)).BeginInit();
+            this.picImagePeligro = new System.Windows.Forms.PictureBox();
+            ((System.ComponentModel.ISupportInitialize)(this.picImagenOk)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picImagePeligro)).BeginInit();
             this.SuspendLayout();
             // 
             // txtTemperatura
@@ -88,13 +91,14 @@
             this.lblHumedadEstado.TabIndex = 5;
             this.lblHumedadEstado.Text = "Humedad en %";
             // 
-            // picEstado
+            // picImagenOk
             // 
-            this.picEstado.Location = new System.Drawing.Point(336, 31);
-            this.picEstado.Name = "picEstado";
-            this.picEstado.Size = new System.Drawing.Size(275, 173);
-            this.picEstado.TabIndex = 6;
-            this.picEstado.TabStop = false;
+            this.picImagenOk.Image = ((System.Drawing.Image)(resources.GetObject("picImagenOk.Image")));
+            this.picImagenOk.Location = new System.Drawing.Point(336, 31);
+            this.picImagenOk.Name = "picImagenOk";
+            this.picImagenOk.Size = new System.Drawing.Size(275, 173);
+            this.picImagenOk.TabIndex = 6;
+            this.picImagenOk.TabStop = false;
             // 
             // btnVerificar
             // 
@@ -113,14 +117,24 @@
             this.txtEstadoGeneral.Size = new System.Drawing.Size(269, 22);
             this.txtEstadoGeneral.TabIndex = 8;
             // 
+            // picImagePeligro
+            // 
+            this.picImagePeligro.Image = ((System.Drawing.Image)(resources.GetObject("picImagePeligro.Image")));
+            this.picImagePeligro.Location = new System.Drawing.Point(397, 31);
+            this.picImagePeligro.Name = "picImagePeligro";
+            this.picImagePeligro.Size = new System.Drawing.Size(275, 173);
+            this.picImagePeligro.TabIndex = 9;
+            this.picImagePeligro.TabStop = false;
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(638, 450);
+            this.Controls.Add(this.picImagePeligro);
             this.Controls.Add(this.txtEstadoGeneral);
             this.Controls.Add(this.btnVerificar);
-            this.Controls.Add(this.picEstado);
+            this.Controls.Add(this.picImagenOk);
             this.Controls.Add(this.lblHumedadEstado);
             this.Controls.Add(this.lblVoltEstado);
             this.Controls.Add(this.lblTempEstado);
@@ -129,7 +143,9 @@
             this.Controls.Add(this.txtTemperatura);
             this.Name = "Form1";
             this.Text = "Form1";
-            ((System.ComponentModel.ISupportInitialize)(this.picEstado)).EndInit();
+            this.Load += new System.EventHandler(this.Form1_Load);
+            ((System.ComponentModel.ISupportInitialize)(this.picImagenOk)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picImagePeligro)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -143,9 +159,10 @@
         private System.Windows.Forms.Label lblTempEstado;
         private System.Windows.Forms.Label lblVoltEstado;
         private System.Windows.Forms.Label lblHumedadEstado;
-        private System.Windows.Forms.PictureBox picEstado;
+        private System.Windows.Forms.PictureBox picImagenOk;
         private System.Windows.Forms.Button btnVerificar;
         private System.Windows.Forms.TextBox txtEstadoGeneral;
+        private System.Windows.Forms.PictureBox picImagePeligro;
     }
 }
 
